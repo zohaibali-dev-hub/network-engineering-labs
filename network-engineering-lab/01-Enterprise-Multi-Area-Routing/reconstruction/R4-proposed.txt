@@ -1,0 +1,31 @@
+! Proposed reconstruction, not captured or tested. Apply only after review.
+configure terminal
+router ospf 1
+ router-id 4.4.4.4
+ redistribute connected metric-type 1 subnets
+ passive-interface FastEthernet1/0
+ exit
+interface Loopback1
+ ip address 4.4.4.1 255.255.255.255
+ exit
+interface Loopback2
+ ip address 4.4.4.2 255.255.255.255
+ exit
+interface Loopback3
+ ip address 4.4.4.3 255.255.255.255
+ exit
+interface Loopback4
+ ip address 4.4.4.4 255.255.255.255
+ exit
+interface FastEthernet0/0
+ ip ospf 1 area 0
+ exit
+interface FastEthernet0/1
+ ip ospf 1 area 0
+ exit
+interface FastEthernet1/0
+ ip address 10.1.40.1 255.255.255.0
+ no shutdown
+ ip ospf 1 area 0
+ exit
+end

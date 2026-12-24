@@ -1,0 +1,43 @@
+! Selected commands transcribed from supplied running configuration; not a full export.
+interface FastEthernet1/0
+ ip address 10.1.10.1 255.255.255.0
+ ip ospf authentication message-digest
+ ip ospf message-digest-key 1 md5 <REDACTED>
+interface FastEthernet2/0
+ ip address 10.1.17.1 255.255.255.0
+router ospf 1
+ redistribute connected metric-type 1 subnets
+ redistribute rip metric-type 1 subnets route-map RIP-TO-OSPF
+ passive-interface FastEthernet1/0
+ network 10.1.10.0 0.0.0.255 area 1
+ network 10.1.12.0 0.0.0.255 area 1
+ network 10.1.13.0 0.0.0.255 area 1
+router rip
+ version 2
+ redistribute ospf 1 metric 2 route-map OSPF-TO-RIP
+ network 10.0.0.0
+ no auto-summary
+track 1 rtr 1 reachability
+ip route 10.1.56.0 255.255.255.0 10.1.13.2 5 track 1
+ip sla 1
+ icmp-echo 10.1.12.2
+ frequency 10
+ip sla schedule 1 life forever start-time now
+access-list 7 permit 7.7.7.1
+access-list 8 permit 2.2.2.0 0.0.0.255
+access-list 8 permit 3.3.3.0 0.0.0.255
+access-list 8 permit 4.4.4.0 0.0.0.255
+access-list 8 permit 5.5.5.0 0.0.0.255
+access-list 8 permit 6.6.6.0 0.0.0.255
+route-map RIP-TO-OSPF permit 10
+ match ip address 7
+route-map OSPF-TO-RIP permit 10
+ match ip address 8
+interface Loopback1
+ ip address 1.1.1.1 255.255.255.255
+interface Loopback2
+ ip address 1.1.1.2 255.255.255.255
+interface Loopback3
+ ip address 1.1.1.3 255.255.255.255
+interface Loopback4
+ ip address 1.1.1.4 255.255.255.255
